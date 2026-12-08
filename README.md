@@ -180,7 +180,16 @@ Cache hits are **4.63× faster** on average because `node-cache` serves the seri
 
 Both `node-cache` and Node.js `EventEmitter` operate in-memory within a single Node.js process. In a horizontally scaled multi-instance architecture, instance-local caching causes stale reads when another instance updates a hub, and in-process events cannot be consumed by external worker pools. Replacing `node-cache` with a shared **Redis** cache and `EventEmitter` with **RabbitMQ** or **Redis Streams** preserves stateless API servers, enforces cluster-wide cache invalidation, and guarantees durable asynchronous event processing.
 
-## 15. Screenshots & Evidence (`docs/screenshots/`)
+## 15. Screenshots & Evidence (`screenshots/` and `docs/screenshots/`)
+
+**User Browser Outputs (`screenshots/`):**
+- `Screenshot 2026-12-08 152940.png` — Login page UI
+- `Screenshot 2026-12-08 154406.png` — My Parcels empty state after login
+- `Screenshot 2026-12-08 154443.png` — Book Parcel live Standard calculation (2 kg = ₹90)
+- `Screenshot 2026-12-08 154518.png` — Express parcel booking success (2 kg = ₹135) with tracking ID
+- `Screenshot 2026-12-08 154546.png` — My Parcels showing booked Express parcel card and Cancel action
+
+**Verification & Benchmark Captures (`docs/screenshots/`):**
 
 1. [01_my_parcels.png](docs/screenshots/01_my_parcels.png) — My Parcels page with ParcelCards, `EXPRESS` tag, status badges, and local filter
 2. [02_booking_http201_tracking.png](docs/screenshots/02_booking_http201_tracking.png) — Successful parcel booking showing `₹135` charge and generated tracking ID
