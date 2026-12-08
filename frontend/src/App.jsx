@@ -1,8 +1,66 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
+import NavBar from './components/NavBar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import BookParcelPage from './pages/BookParcelPage.jsx';
+import MyParcelsPage from './pages/MyParcelsPage.jsx';
+import AgentPanel from './pages/AgentPanel.jsx';
+
+function AppLayout({ children }) {
+  return (
+    <div className="sp-app-shell">
+      <NavBar />
+      <main className="sp-main">{children}</main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
-    <main style={{ padding: '2rem', fontFamily: 'Inter, sans-serif' }}>
-      <h1>SwiftParcel</h1>
-      <p>Courier Booking &amp; Tracking System — Initializing Workspace</p>
-    </main>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+
+          <Route
+            path="/book"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <AppLayout>
+                  <BookParcelPage />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/my-parcels"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <AppLayout>
+                  <MyParcelsPage />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/agent"
+            element={
+              <ProtectedRoute allowedRoles={['agent', 'admin']}>
+                <AppLayout>
+                  <AgentPanel />
+                </AppLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
