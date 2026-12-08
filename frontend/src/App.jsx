@@ -1,12 +1,15 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import NavBar from './components/NavBar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoadingSpinner from './components/LoadingSpinner.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import BookParcelPage from './pages/BookParcelPage.jsx';
 import MyParcelsPage from './pages/MyParcelsPage.jsx';
-import AgentPanel from './pages/AgentPanel.jsx';
+
+const AgentPanel = lazy(() => import('./pages/AgentPanel.jsx'));
 
 function AppLayout({ children }) {
   return (
@@ -52,7 +55,9 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['agent', 'admin']}>
                 <AppLayout>
-                  <AgentPanel />
+                  <Suspense fallback={<LoadingSpinner label="Loading agent tools…" />}>
+                    <AgentPanel />
+                  </Suspense>
                 </AppLayout>
               </ProtectedRoute>
             }
